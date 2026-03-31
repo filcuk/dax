@@ -1,5 +1,5 @@
 DEFINE
-    FUNCTION Fi.StringReturn.TeamsLink
+    FUNCTION Fi.String.ReturnTeamsLink
 		( 
 			Email : string,
             AsHTML : boolean val,

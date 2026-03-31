@@ -1,5 +1,5 @@
 DEFINE
-    FUNCTION Fi.StringReturn.MailtoLink =
+    FUNCTION Fi.String.ReturnMailtoLink =
 		( 
 			Email : string,
             AsHTML : boolean val,
