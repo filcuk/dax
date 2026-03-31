@@ -1,0 +1,20 @@
+DEFINE
+	FUNCTION Fi.DateTime.NaturalLanguage = (DateTime : ANYREF) => 
+		VAR __TStamp = DateTime
+		VAR __TDay = ROUNDDOWN(__TStamp, 0) = TODAY()
+		VAR __Days = DATEDIFF(__TStamp, NOW(), DAY)
+		VAR __Duration = NOW() - __TStamp
+		VAR __Output = 
+			SWITCH(TRUE()
+				, __Duration < TIME(1, 0, 0), MINUTE(__Duration) & " minutes ago"
+				, __Duration <= TIME(4, 0, 0), HOUR(__Duration) & " hours ago"
+				, __Duration <= TIME(12, 0, 0) && __TDay, "today at " & FORMAT(__TStamp, "hh:nn")
+				, __Days = 1, "yesterday at " & FORMAT(__TStamp, "hh:nn")
+				, __Days < 10, __Days & " days ago"
+				, FORMAT(__TStamp, "dd/MM/yyyy")
+			)
+		RETURN
+			__Output
+
+EVALUATE
+	{Fi.DateTime.NaturalLanguage(NOW() - RANDBETWEEN(0, 15))}

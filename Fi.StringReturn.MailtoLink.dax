@@ -1,0 +1,16 @@
+DEFINE
+    FUNCTION Fi.StringReturn.MailtoLink =
+		( 
+			Email : string,
+            AsHTML : boolean val,
+            LinkText : string 
+            
+		) =>
+
+        VAR __Link = "mailto:" & email
+        VAR __LinkText = IF(ISBLANK(LinkText), "Email", LinkText)
+        VAR __Element = "<a href=""" & __Link & """>" & __LinkText & "</a>"
+        VAR __Output = IF(AsHTML, __Element, __Link)
+
+        RETURN
+            __Output

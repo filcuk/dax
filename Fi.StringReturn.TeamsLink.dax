@@ -1,0 +1,15 @@
+DEFINE
+    FUNCTION Fi.StringReturn.TeamsLink
+		( 
+			Email : string,
+            AsHTML : boolean val,
+            LinkText : string
+		) =>
+
+        VAR __Link = "https://teams.microsoft.com/l/chat/0/0?users=" & email
+        VAR __LinkText = IF(ISBLANK(LinkText), "Chat", LinkText)
+        VAR __Element = "<a href=""" & __Link & """>" & __LinkText & "</a>"
+        VAR __Output = IF(AsHTML, __Element, __Link)
+
+        RETURN
+            __Output
