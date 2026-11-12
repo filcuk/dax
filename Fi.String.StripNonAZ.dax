@@ -1,0 +1,18 @@
+﻿-- Function Name: Fi.String.StripNonAZ
+FUNCTION Fi.String.StripNonAZ = 
+
+(Input: STRING) =>
+    CONCATENATEX(
+        FILTER(
+            ADDCOLUMNS(
+                GENERATESERIES(1, LEN(Input)),
+                "Char", MID(Input, [Value], 1)
+            ),
+            UNICODE([Char]) >= UNICODE("A") &&
+            UNICODE([Char]) <= UNICODE("Z") ||
+            UNICODE([Char]) >= UNICODE("a") &&
+            UNICODE([Char]) <= UNICODE("z")
+        ),
+        [Char],
+        ""
+    )
