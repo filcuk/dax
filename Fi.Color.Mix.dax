@@ -1,0 +1,43 @@
+﻿-- Function Name: Fi.Color.Mix
+FUNCTION Fi.Color.Mix = 
+( ColorA : STRING, ColorB : STRING, MixWeight : DOUBLE ) => 
+        VAR CleanA = SUBSTITUTE(UPPER(ColorA), "#", "")
+        VAR CleanB = SUBSTITUTE(UPPER(ColorB), "#", "")
+        
+        -- Extract 2-character Hex substrings for Color A
+        VAR R_StrA = MID(CleanA, 1, 2)
+        VAR G_StrA = MID(CleanA, 3, 2)
+        VAR B_StrA = MID(CleanA, 5, 2)
+
+        -- Extract 2-character Hex substrings for Color B
+        VAR R_StrB = MID(CleanB, 1, 2)
+        VAR G_StrB = MID(CleanB, 3, 2)
+        VAR B_StrB = MID(CleanB, 5, 2)
+
+        -- Decode Color A (Hex -> Decimal)
+        VAR R_DecA = SWITCH(MID(R_StrA, 1, 1), "A",10,"B",11,"C",12,"D",13,"E",14,"F",15, VALUE(MID(R_StrA, 1, 1))) * 16 + SWITCH(MID(R_StrA, 2, 1), "A",10,"B",11,"C",12,"D",13,"E",14,"F",15, VALUE(MID(R_StrA, 2, 1)))
+        VAR G_DecA = SWITCH(MID(G_StrA, 1, 1), "A",10,"B",11,"C",12,"D",13,"E",14,"F",15, VALUE(MID(G_StrA, 1, 1))) * 16 + SWITCH(MID(G_StrA, 2, 1), "A",10,"B",11,"C",12,"D",13,"E",14,"F",15, VALUE(MID(G_StrA, 2, 1)))
+        VAR B_DecA = SWITCH(MID(B_StrA, 1, 1), "A",10,"B",11,"C",12,"D",13,"E",14,"F",15, VALUE(MID(B_StrA, 1, 1))) * 16 + SWITCH(MID(B_StrA, 2, 1), "A",10,"B",11,"C",12,"D",13,"E",14,"F",15, VALUE(MID(B_StrA, 2, 1)))
+
+        -- Decode Color B (Hex -> Decimal)
+        VAR R_DecB = SWITCH(MID(R_StrB, 1, 1), "A",10,"B",11,"C",12,"D",13,"E",14,"F",15, VALUE(MID(R_StrB, 1, 1))) * 16 + SWITCH(MID(R_StrB, 2, 1), "A",10,"B",11,"C",12,"D",13,"E",14,"F",15, VALUE(MID(R_StrB, 2, 1)))
+        VAR G_DecB = SWITCH(MID(G_StrB, 1, 1), "A",10,"B",11,"C",12,"D",13,"E",14,"F",15, VALUE(MID(G_StrB, 1, 1))) * 16 + SWITCH(MID(G_StrB, 2, 1), "A",10,"B",11,"C",12,"D",13,"E",14,"F",15, VALUE(MID(G_StrB, 2, 1)))
+        VAR B_DecB = SWITCH(MID(B_StrB, 1, 1), "A",10,"B",11,"C",12,"D",13,"E",14,"F",15, VALUE(MID(B_StrB, 1, 1))) * 16 + SWITCH(MID(B_StrB, 2, 1), "A",10,"B",11,"C",12,"D",13,"E",14,"F",15, VALUE(MID(B_StrB, 2, 1)))
+
+        -- Interpolate Channels based on Weight
+        VAR R_Mix = ROUND(R_DecA + MixWeight * (R_DecB - R_DecA), 0)
+        VAR G_Mix = ROUND(G_DecA + MixWeight * (G_DecB - G_DecA), 0)
+        VAR B_Mix = ROUND(B_DecA + MixWeight * (B_DecB - B_DecA), 0)
+
+        -- Encode Mix (Decimal -> Hex)
+        VAR R_Hi = TRUNC(R_Mix / 16) VAR R_Lo = MOD(R_Mix, 16)
+        VAR R_Hex = SWITCH(R_Hi, 10,"A",11,"B",12,"C",13,"D",14,"E",15,"F", FORMAT(R_Hi, "0")) & SWITCH(R_Lo, 10,"A",11,"B",12,"C",13,"D",14,"E",15,"F", FORMAT(R_Lo, "0"))
+
+        VAR G_Hi = TRUNC(G_Mix / 16) VAR G_Lo = MOD(G_Mix, 16)
+        VAR G_Hex = SWITCH(G_Hi, 10,"A",11,"B",12,"C",13,"D",14,"E",15,"F", FORMAT(G_Hi, "0")) & SWITCH(G_Lo, 10,"A",11,"B",12,"C",13,"D",14,"E",15,"F", FORMAT(G_Lo, "0"))
+
+        VAR B_Hi = TRUNC(B_Mix / 16) VAR B_Lo = MOD(B_Mix, 16)
+        VAR B_Hex = SWITCH(B_Hi, 10,"A",11,"B",12,"C",13,"D",14,"E",15,"F", FORMAT(B_Hi, "0")) & SWITCH(B_Lo, 10,"A",11,"B",12,"C",13,"D",14,"E",15,"F", FORMAT(B_Lo, "0"))
+
+        RETURN
+            "#" & R_Hex & G_Hex & B_Hex
